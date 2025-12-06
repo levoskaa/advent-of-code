@@ -1,7 +1,5 @@
 import java.io.BufferedReader
 import java.io.InputStreamReader
-import kotlin.math.log10
-import kotlin.math.pow
 
 fun main() {
     val inputStream = object {}.javaClass.getResourceAsStream("/input.txt")
@@ -25,18 +23,24 @@ fun main() {
 }
 
 fun isRepeated(id: Long): Boolean {
-    val n = id.length()
-    if (n % 2 == 1) {
-        return false
+    val idStr = id.toString()
+    for (length in 1..idStr.length / 2) {
+        if (idStr.length % length != 0) {
+            // We cannot break the number up into length long sections.
+            continue
+        }
+        var repeating = true
+        for (i in 0..<idStr.length - length) {
+            if (idStr[i] != idStr[i + length]) {
+                repeating = false
+                break
+            }
+        }
+        if (repeating) {
+            return true
+        }
     }
-    val divisor = 10.toDouble().pow(n / 2).toLong()
-    val firstHalf = id / divisor
-    val secondHalf = id % divisor
-    return firstHalf == secondHalf
-}
-
-fun Long.length(): Int {
-    return log10(this.toDouble()).toInt() + 1
+    return false
 }
 
 data class Range(
