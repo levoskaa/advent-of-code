@@ -38,14 +38,14 @@ public class Main {
             var key = entry.getKey();
             var val = entry.getValue();
 
-            if (top1 == -1 || counts.get(top1) < val) {
+            if (top1 == -1 || counts.get(top1) > val) {
                 top3 = top2;
                 top2 = top1;
                 top1 = key;
-            } else if (top2 == -1 || counts.get(top2) < val) {
+            } else if (top2 == -1 || counts.get(top2) > val) {
                 top3 = top2;
                 top2 = key;
-            } else if (top3 == -1 || counts.get(top3) < val) {
+            } else if (top3 == -1 || counts.get(top3) > val) {
                 top3 = key;
             }
         }
